@@ -1,0 +1,65 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "Our Approach" },
+  { href: "/springbird-experience", label: "Springbird Experience" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center" aria-label="Springbird home">
+      <img src="/images/logo.png" alt="Springbird" class="h-10 md:h-12 w-auto" />
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+      {links.map((link) => {
+        const normalized = link.href.replace(/\/$/, "") || "/";
+        const isActive = currentPath === normalized;
+        return (
+          <a
+            href={link.href}
+            class={`text-sm font-bold tracking-wide transition-colors hover:text-springbird-pink ${
+              isActive ? "text-springbird-pink" : "text-springbird-navy"
+            }`}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <button
+      type="button"
+      class="md:hidden text-springbird-navy"
+      aria-label="Open menu"
+      data-mobile-toggle
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="md:hidden hidden border-t border-gray-100 bg-white" data-mobile-menu>
+    <nav class="px-6 py-4 flex flex-col gap-4" aria-label="Mobile">
+      {links.map((link) => (
+        <a href={link.href} class="text-base font-bold text-springbird-navy hover:text-springbird-pink">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-mobile-toggle]');
+  const menu = document.querySelector('[data-mobile-menu]');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

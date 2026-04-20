@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-springbird-pink: #e6398b;
+  --color-springbird-pink-dark: #c92774;
+  --color-springbird-teal: #5bd5c7;
+  --color-springbird-teal-light: #d9efe7;
+  --color-springbird-navy: #1f2d5c;
+  --color-springbird-navy-light: #2e3f7a;
+  --color-springbird-cream: #fdf8f2;
+
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-springbird-navy);
+    background-color: white;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-springbird-navy);
+  }
+}
